@@ -6,10 +6,11 @@
 
 A checkers engine in 4 KB of Python: bitboard negamax alpha-beta with
 transposition table, killer/history move ordering, capture extension
-(quiescence on forced captures) and iterative deepening to a fixed node
-budget (9,000 nodes a move, 20,000 in the endgame), so live and replay
-agree. Evaluation is incremental material plus piece-square tables
-(man 100, king 175, advancement / centre / back-rank / king
+(quiescence on forced captures), principal-variation search and
+late-move reductions for quiet moves, and iterative deepening to a
+fixed node budget (9,000 nodes a move, 20,000 in the endgame), so live
+and replay agree. Evaluation is incremental material plus piece-square
+tables (man 100, king 175, advancement / centre / back-rank / king
 centralisation) with a trade bonus when ahead.
 
 ## Run it
@@ -18,7 +19,7 @@ centralisation) with a trade bonus when ahead.
 MAKEFUN_ENV_URL=http://127.0.0.1:8080 python3 -P -s main.py
 ```
 
-`main.py` (3,877 bytes) is the kit-compressed form of the readable
+`main.py` (4,014 bytes) is the kit-compressed form of the readable
 source the agent wrote; it unpacks and execs that source, nothing else.
 
 ## Local practice results (kit env server, practice trials)
@@ -34,6 +35,19 @@ source the agent wrote; it unpacks and execs that source, nothing else.
   vs depth-6 (1087), depth-8 (1235) and nodes-32k (1285), approx.
   Elo 1229, trial time 3m36s. Mean over the two 9,000-node runs:
   approx. Elo 1242.
+
+## Dec 4: PVS + LMR + bit_count (4,014 bytes)
+
+Principal-variation search, late-move reductions and `int.bit_count()`
+added; node budget unchanged at 9,000 (a 12,000-node A/B screen gave
+only +17 Elo and would eat the 360 s clock). In-process A/B vs the
+Dec 2 engine, 60 games at 2,000 nodes: 10W / 43D / 7L, +17 Elo.
+Practice trials, all deterministic on replay, no time losses:
+
+- trial-0: 4W / 15D / 5L, approx. Elo 1260, live 278.6 s.
+- trial-0 (re-run): 2W / 18D / 4L, approx. Elo 1273, live 281.8 s.
+- trial-1: 0W / 22D / 2L, approx. Elo 1228, live 319.3 s.
+- Mean over the three runs: approx. Elo 1254 (baseline mean 1242).
 
 No book / memorised lines: the house evaluation is reseeded every
 game, so the entry is a general search engine, not a line player.
