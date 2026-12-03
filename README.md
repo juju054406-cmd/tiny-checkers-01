@@ -24,30 +24,14 @@ source the agent wrote; it unpacks and execs that source, nothing else.
 
 ## Local practice results (kit env server, practice trials)
 
-- trial-0, 9,000 nodes: 2W / 19D / 3L vs depth-8 (1235) and nodes-32k
-  (1285), approx. Elo 1255, trial time 3m58s (clock 360s).
-- trial-0, 12,000 nodes: 7W / 14D / 3L, approx. Elo 1312, but 5m58s
-  wall — too close to the clock, so the submitted budget is 9,000.
-- trial-0, 10,000 nodes: 3W / 16D / 5L, approx. Elo 1191.
-- Mean over the three trial-0 runs: approx. Elo 1253 (per-trial
-  house-seed noise is about +/-60 Elo).
-- trial-1, 9,000 nodes, compressed `main.py` itself: 4W / 16D / 4L
-  vs depth-6 (1087), depth-8 (1235) and nodes-32k (1285), approx.
-  Elo 1229, trial time 3m36s. Mean over the two 9,000-node runs:
-  approx. Elo 1242.
-
-## Dec 4: PVS + LMR + bit_count (4,014 bytes)
-
-Principal-variation search, late-move reductions and `int.bit_count()`
-added; node budget unchanged at 9,000 (a 12,000-node A/B screen gave
-only +17 Elo and would eat the 360 s clock). In-process A/B vs the
-Dec 2 engine, 60 games at 2,000 nodes: 10W / 43D / 7L, +17 Elo.
-Practice trials, all deterministic on replay, no time losses:
-
-- trial-0: 4W / 15D / 5L, approx. Elo 1260, live 278.6 s.
-- trial-0 (re-run): 2W / 18D / 4L, approx. Elo 1273, live 281.8 s.
-- trial-1: 0W / 22D / 2L, approx. Elo 1228, live 319.3 s.
-- Mean over the three runs: approx. Elo 1254 (baseline mean 1242).
+- Dec 2, 9,000 nodes: trial-0 2W/19D/3L, Elo 1255; trial-1 4W/16D/4L,
+  Elo 1229; mean 1242. (12,000 nodes: Elo 1312 but 5m58s wall, too
+  close to the 360 s clock; 10,000 nodes: Elo 1191.)
+- Dec 4, PVS + LMR + bit_count (4,014 bytes): in-process A/B vs Dec 2,
+  60 games at 2,000 nodes, 10W/43D/7L, +17 Elo. Trials, all
+  deterministic on replay, no time losses: trial-0 4W/15D/5L, Elo
+  1260; trial-0 re-run 2W/18D/4L, Elo 1273; trial-1 0W/22D/2L, Elo
+  1228; mean 1254 (baseline 1242).
 
 No book / memorised lines: the house evaluation is reseeded every
 game, so the entry is a general search engine, not a line player.
